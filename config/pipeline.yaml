@@ -1,0 +1,38 @@
+azure:
+  resource_group: mateus-azure-rg
+  storage_account: armengdados
+  container: movies
+  project_root: projetomovies
+
+paths:
+  source: "abfss://movies@armengdados.dfs.core.windows.net/projetomovies/data/IMDbMovies.csv"
+  bronze: "abfss://movies@armengdados.dfs.core.windows.net/projetomovies/bronze/imdb_movies/"
+  silver: "abfss://movies@armengdados.dfs.core.windows.net/projetomovies/silver/imdb_movies/"
+  gold: "abfss://movies@armengdados.dfs.core.windows.net/projetomovies/gold/"
+
+databricks:
+  catalog: movies
+  schema: gold
+
+pipeline:
+  mode: full
+  source:
+    delimiter: ","
+    encoding: UTF-8
+    multiline: true
+  expected_columns:
+    - Title
+    - Summary
+    - Director
+    - Writer
+    - Main Genres
+    - Motion Picture Rating
+    - Runtime
+    - Release Year
+    - Rating
+    - Number of Ratings
+    - Budget
+    - Gross in US & Canada
+    - Gross worldwide
+    - Opening Weekend Gross in US & Canada
+
